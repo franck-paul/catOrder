@@ -5,3 +5,6 @@
 [![Issues](https://img.shields.io/github/issues/franck-paul/catOrder)](https://github.com/franck-paul/catOrder/issues)
 [![License](https://img.shields.io/github/license/franck-paul/catOrder)](https://github.com/franck-paul/catOrder/blob/main/LICENSE)
 
+## Présentation
+
+Permet de définir l’ordre des billets au sein des catégories.
