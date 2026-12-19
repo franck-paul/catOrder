@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\catOrder;
@@ -204,7 +205,10 @@ class Manage
                     ->items($raws));
         }
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('catorder_settings')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
@@ -235,7 +239,7 @@ class Manage
                     ...My::hiddenFields(),
                 ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }
