@@ -8,6 +8,7 @@
  *
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\catOrder;
@@ -38,13 +39,13 @@ class FrontendTemplate
     private static function entryBlock(int $dir, bool $restrict_to_lang, string $content): string
     {
         return
-        '<?php $adjacent = \\' . self::class . '::adjacentPost(App::frontend()->context()->posts, ' . $dir . ', ' . ($restrict_to_lang ? 'true' : 'false') . '); ?>' . "\n" .
-        '<?php if ($adjacent !== null) : ?>' .
-        '<?php App::frontend()->context()->posts = $adjacent; unset($adjacent);' . "\n" .
-        'while (App::frontend()->context()->posts->fetch()) : ?>' .
-        $content .
-        '<?php endwhile; App::frontend()->context()->posts = null; ?>' .
-        "<?php endif; ?>\n";
+            '<?php $adjacent = \\' . self::class . '::adjacentPost(App::frontend()->context()->posts, ' . $dir . ', ' . ($restrict_to_lang ? 'true' : 'false') . '); ?>' . "\n" .
+            '<?php if ($adjacent !== null) : ?>' .
+            '<?php App::frontend()->context()->posts = $adjacent; unset($adjacent);' . "\n" .
+            'while (App::frontend()->context()->posts->fetch()) : ?>' .
+            $content .
+            '<?php endwhile; App::frontend()->context()->posts = null; ?>' .
+            "<?php endif; ?>\n";
     }
 
     public static function adjacentPost(MetaRecord $post, int $dir, bool $restrict_to_lang): ?MetaRecord
