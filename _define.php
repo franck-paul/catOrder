@@ -19,9 +19,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Ordering category entries',
         'Set category entries order',
         'Franck Paul',
-        '7.3',
+        '7.4',
         [
-            'date'        => '2026-12-31T12:17:45+0100',
+            'date'        => '2026-12-31T12:32:31+0100',
             'requires'    => [
                 ['core', '2.39'],
                 ['TemplateHelper'],
