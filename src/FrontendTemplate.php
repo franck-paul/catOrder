@@ -17,35 +17,42 @@ use ArrayObject;
 use Dotclear\App;
 use Dotclear\Database\MetaRecord;
 use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Plugin\TemplateHelper\Code;
 
 class FrontendTemplate
 {
     /**
-     * @param   ArrayObject<string, mixed>  $attr
+     * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr      The attribute
+     * @param      string                                            $content   The content
      */
-    public static function CatOrderEntryNext(ArrayObject $attr, string $content): string
+    public static function CatOrderEntryNext(array|ArrayObject $attr, string $content): string
     {
-        return self::entryBlock(1, !empty($attr['restrict_to_lang']), $content);
+        return Code::getPHPTemplateBlockCode(
+            FrontendTemplateCode::CatOrderEntryNext(...),
+            [
+                1,
+                !empty($attr['restrict_to_lang']),
+            ],
+            $content,
+            $attr,
+        );
     }
 
     /**
-     * @param   ArrayObject<string, mixed>  $attr
+     * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr      The attribute
+     * @param      string                                            $content   The content
      */
-    public static function CatOrderEntryPrevious(ArrayObject $attr, string $content): string
+    public static function CatOrderEntryPrevious(array|ArrayObject $attr, string $content): string
     {
-        return self::entryBlock(-1, !empty($attr['restrict_to_lang']), $content);
-    }
-
-    private static function entryBlock(int $dir, bool $restrict_to_lang, string $content): string
-    {
-        return
-            '<?php $adjacent = \\' . self::class . '::adjacentPost(App::frontend()->context()->posts, ' . $dir . ', ' . ($restrict_to_lang ? 'true' : 'false') . '); ?>' . "\n" .
-            '<?php if ($adjacent !== null) : ?>' .
-            '<?php App::frontend()->context()->posts = $adjacent; unset($adjacent);' . "\n" .
-            'while (App::frontend()->context()->posts->fetch()) : ?>' .
-            $content .
-            '<?php endwhile; App::frontend()->context()->posts = null; ?>' .
-            "<?php endif; ?>\n";
+        return Code::getPHPTemplateBlockCode(
+            FrontendTemplateCode::CatOrderEntryPrevious(...),
+            [
+                -1,
+                !empty($attr['restrict_to_lang']),
+            ],
+            $content,
+            $attr,
+        );
     }
 
     public static function adjacentPost(MetaRecord $post, int $dir, bool $restrict_to_lang): ?MetaRecord

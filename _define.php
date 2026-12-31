@@ -22,7 +22,10 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         '7.3',
         [
             'date'        => '2026-12-31T12:17:45+0100',
-            'requires'    => [['core', '2.39']],
+            'requires'    => [
+                ['core', '2.39'],
+                ['TemplateHelper'],
+            ],
             'permissions' => '',
             'type'        => 'plugin',
             'settings'    => [],
