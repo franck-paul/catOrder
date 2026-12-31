@@ -34,14 +34,9 @@ class FrontendBehaviors
                     /**
                      * @var array<int, string> key may be numeric string with old registered values, but array_key_exists() is ok with that
                      */
-                    $orders = is_array($orders = $settings->get('orders')) ? $orders : [];
-
-                    /**
-                     * @var array<int, string> key may be numeric string with old registered values, but array_key_exists() is ok with that
-                     */
                     $numbers = is_array($numbers = $settings->get('numbers')) ? $numbers : [];
 
-                    $order  = array_key_exists($cat_id, $orders) ? $orders[$cat_id] : '';
+                    $order  = My::categoryOrder($cat_id);
                     $number = array_key_exists($cat_id, $numbers) && is_numeric($number = $numbers[$cat_id]) ? (int) $number : 0;
 
                     if ($order !== '') {
@@ -52,35 +47,11 @@ class FrontendBehaviors
 
                         // Do not sort if order not present in parameters
                         if ($arrayObject->offsetExists('order')) {
-                            $field     = 'post_dt';
-                            $direction = 'desc';
-
-                            // Specific order set for the category
-                            switch ($order) {
-                                case 'asc':
-                                case 'desc':
-
-                                    break;
-                                case 'title-asc':
-                                case 'title-desc':
-                                    $field = App::db()->con()->lexFields('post_title');
-
-                                    break;
-                            }
-
-                            switch ($order) {
-                                case 'asc':
-                                case 'title-asc':
-                                    $direction = 'asc';
-
-                                    break;
-                                case 'desc':
-                                case 'title-desc':
-
-                                    break;
-                            }
-
-                            $arrayObject->offsetSet('order', $field . ' ' . $direction);
+                            $arrayObject->offsetSet('order', match ($order) {
+                                'title-asc', 'title-desc' => My::titleOrder($order === 'title-asc'),
+                                'asc'                     => 'post_dt asc',
+                                default                   => 'post_dt desc',
+                            });
                         }
                     }
 

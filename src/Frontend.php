@@ -39,6 +39,9 @@ class Frontend
             return false;
         }
 
+        App::frontend()->template()->addBlock('CatOrderEntryNext', FrontendTemplate::CatOrderEntryNext(...));
+        App::frontend()->template()->addBlock('CatOrderEntryPrevious', FrontendTemplate::CatOrderEntryPrevious(...));
+
         App::behavior()->addBehaviors([
             'coreBlogBeforeGetPosts' => FrontendBehaviors::coreBlogBeforeGetPosts(...),
         ]);
